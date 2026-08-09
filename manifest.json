@@ -1,0 +1,39 @@
+{
+  "name": "सुनवर्षी शैक्षिक क्यालेण्डर २०८३",
+  "short_name": "सुनवर्षी क्यालेण्डर",
+  "description": "सुनवर्षी शैक्षिक क्यालेण्डर २०८३ — बिदा, गतिविधि, परीक्षा र पाठ्यक्रम विवरण सहितको एप",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf6ee",
+  "theme_color": "#8f1b23",
+  "lang": "ne",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>सुनवर्षी शैक्षिक क्यालेण्डर २०८३</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8f1b23">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="सुनवर्षी क्यालेण्डर">
+<style>
+:root{
+  --crimson:#8f1b23;
+  --crimson-dark:#5e1017;
+  --gold:#c99a3c;
+  --cream:#faf6ee;
+  --paper:#ffffff;
+  --ink:#2a2320;
+  --muted:#7a6f66;
+  --line:#e8dfd0;
+  --sat:#b8272f;
+  --holiday-bg:#fdeceb;
+  --activity-bg:#eef6f0;
+  --activity-line:#3f7d5c;
+  --exam-bg:#fff6e3;
+  --exam-line:var(--gold);
+  --radius:14px;
+  --shadow:0 6px 24px rgba(94,16,23,.10);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Noto Sans Devanagari','Mangal',ui-sans-serif,system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #fbeee0 0%, transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, #f6e5d8 0%, transparent 55%),
+    var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+  padding-bottom:64px;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px;}
+
+/* header */
+header.top{
+  background:linear-gradient(135deg,var(--crimson) 0%, var(--crimson-dark) 100%);
+  color:#fff8ee;
+  padding:22px 0 26px;
+  border-bottom:5px solid var(--gold);
+  position:relative;
+  overflow:hidden;
+}
+header.top::after{
+  content:"";
+  position:absolute; right:-60px; top:-60px; width:220px; height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(201,154,60,.35), transparent 70%);
+}
+header .eyebrow{font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; opacity:.8; margin:0 0 4px;}
+header h1{margin:0; font-size:clamp(22px,4.4vw,30px); font-weight:800; line-height:1.25;}
+header p.sub{margin:6px 0 0; font-size:14.5px; opacity:.9;}
+.badge-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.badge{
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28);
+  padding:6px 12px; border-radius:100px; font-size:12.5px; cursor:pointer;
+  display:flex; align-items:center; gap:6px; color:#fff; user-select:none;
+}
+.badge:hover{background:rgba(255,255,255,.24);}
+.badge.on{background:#fff; color:var(--crimson-dark); border-color:#fff; font-weight:700;}
+.dot{width:8px;height:8px;border-radius:50%;background:#8ee6ac;}
+.header-notice{margin:12px 0 0; font-size:12.5px; line-height:1.6; opacity:.85;}
+
+/* month nav */
+.month-nav{
+  display:grid; grid-template-columns:repeat(6,1fr); gap:6px;
+  margin-top:18px;
+}
+.month-nav button{
+  border:1px solid var(--line); background:var(--paper); color:var(--ink);
+  padding:9px 4px; border-radius:10px; font-size:13px; cursor:pointer; font-weight:600;
+  font-family:inherit;
+}
+.month-nav button.active{
+  background:var(--crimson); color:#fff; border-color:var(--crimson);
+  box-shadow:0 3px 10px rgba(143,27,35,.35);
+}
+.month-nav button small{display:block; font-weight:400; font-size:10.5px; opacity:.75; margin-top:1px;}
+
+/* month header */
+.month-head{
+  margin-top:18px; display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px;
+}
+.month-head h2{margin:0; font-size:24px; color:var(--crimson-dark); font-weight:800;}
+.month-head .en{color:var(--muted); font-size:14px;}
+
+/* calendar grid */
+.cal{
+  margin-top:10px; background:var(--paper); border-radius:var(--radius);
+  box-shadow:var(--shadow); border:1px solid var(--line); overflow:hidden;
+}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr);}
+.cal-grid .wd{
+  background:var(--crimson-dark); color:#fff; text-align:center; font-size:12px;
+  padding:8px 2px; font-weight:700;
+}
+.cal-grid .wd.sat{background:var(--sat);}
+.cell{
+  min-height:58px; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding:5px 6px; position:relative; cursor:pointer; background:#fff;
+}
+.cell:nth-child(7n){border-right:none;}
+.cell.empty{background:#fbf9f4; cursor:default;}
+.cell .n{font-size:16px; font-weight:700;}
+.cell.sat .n{color:var(--sat);}
+.cell.holiday{background:var(--holiday-bg);}
+.cell.holiday .n{color:var(--crimson-dark);}
+.cell.today{outline:2.5px solid var(--gold); outline-offset:-2.5px; z-index:1;}
+.cell .en{font-size:10px; color:var(--muted); float:right;}
+.cell .marks{position:absolute; bottom:4px; left:6px; display:flex; gap:3px;}
+.cell .marks span{width:6px;height:6px;border-radius:50%;}
+.m-holiday{background:var(--crimson);}
+.m-activity{background:var(--activity-line);}
+.m-exam{background:var(--exam-line);}
+
+/* section cards */
+.section{
+  margin-top:16px; background:var(--paper); border-radius:var(--radius);
+  box-shadow:var(--shadow); border:1px solid var(--line); overflow:hidden;
+}
+.section .sec-head{
+  padding:12px 16px; font-weight:800; font-size:14.5px; display:flex; align-items:center; gap:8px;
+  border-bottom:1px solid var(--line);
+}
+.section.holidays .sec-head{background:var(--holiday-bg); color:var(--crimson-dark);}
+.section.activities .sec-head{background:var(--activity-bg); color:var(--activity-line);}
+.section.exam .sec-head{background:var(--exam-bg); color:#8a6a12;}
+.section.syllabus .sec-head{background:#eef2fb; color:#33468f;}
+.sec-body{padding:6px 16px 14px;}
+.item-row{
+  display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); font-size:14px; align-items:flex-start;
+}
+.item-row:last-child{border-bottom:none;}
+.item-row .d{
+  flex:0 0 auto; min-width:44px; text-align:center; background:var(--crimson); color:#fff;
+  border-radius:8px; padding:3px 6px; font-weight:800; font-size:13px;
+}
+.item-row.act .d{background:var(--activity-line);}
+.item-row .t{flex:1;}
+.item-row .t .edit-btn{font-size:11px; color:var(--muted); cursor:pointer; margin-left:6px;}
+.item-row{position:relative; padding-right:78px;}
+.del-btn{
+  position:absolute; right:0; top:8px; font-size:11.5px; color:var(--crimson-dark);
+  border:1px solid var(--crimson); border-radius:100px; padding:3px 9px; cursor:pointer;
+  background:#fff; white-space:nowrap; user-select:none;
+}
+.del-btn:hover{background:var(--holiday-bg);}
+.empty-note{color:var(--muted); font-size:13.5px; padding:10px 0;}
+
+/* syllabus table */
+table.syl{width:100%; border-collapse:collapse; font-size:12.6px; margin-top:4px;}
+table.syl th, table.syl td{border:1px solid var(--line); padding:6px 7px; text-align:left; vertical-align:top;}
+table.syl th{background:#f2f0fb; color:#33468f; font-weight:700;}
+table.syl td.grade{font-weight:800; background:#f9f8ff; white-space:nowrap;}
+table.syl td[contenteditable]{cursor:text;}
+table.syl td[contenteditable]:focus{outline:2px solid #33468f; background:#fffef2;}
+
+/* exam table */
+table.exam{width:100%; border-collapse:collapse; font-size:12.8px;}
+table.exam th, table.exam td{border:1px solid var(--line); padding:6px 8px; text-align:center;}
+table.exam th{background:var(--exam-bg); color:#8a6a12;}
+table.exam td[contenteditable]{cursor:text;}
+table.exam td[contenteditable]:focus{outline:2px solid var(--gold); background:#fffef2;}
+table.exam td.row-del{border:none; padding:0 0 0 4px; width:22px;}
+table.exam td.row-del .del-btn{position:static; padding:2px 6px; font-size:10.5px;}
+.exam-title-edit{
+  font-weight:700; border:1px dashed var(--line); border-radius:6px; padding:3px 6px;
+  display:inline-block; min-width:160px; cursor:text;
+}
+.exam-title-edit:focus{outline:2px solid var(--gold); background:#fffef2;}
+.exam-actions{margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;}
+
+/* misc */
+.hint{font-size:12px; color:var(--muted); margin-top:8px; padding:0 2px;}
+.toast{
+  position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+  background:var(--crimson-dark); color:#fff; padding:10px 18px; border-radius:100px;
+  font-size:13.5px; box-shadow:0 8px 22px rgba(0,0,0,.25); opacity:0; pointer-events:none;
+  transition:opacity .25s, transform .25s; z-index:50; max-width:90vw; text-align:center;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(-4px);}
+.footer-note{text-align:center; color:var(--muted); font-size:12px; margin:26px 0 10px; line-height:1.7;}
+.day-modal-backdrop{
+  position:fixed; inset:0; background:rgba(30,15,12,.45); display:none; align-items:flex-end; justify-content:center; z-index:60;
+}
+.day-modal-backdrop.show{display:flex;}
+.day-modal{
+  background:#fff; width:100%; max-width:520px; border-radius:18px 18px 0 0; padding:18px 20px 24px;
+  max-height:80vh; overflow:auto; box-shadow:0 -10px 30px rgba(0,0,0,.25);
+}
+@media(min-width:560px){
+  .day-modal-backdrop{align-items:center;}
+  .day-modal{border-radius:16px;}
+}
+.day-modal h3{margin:0 0 2px; color:var(--crimson-dark);}
+.day-modal .sub{color:var(--muted); font-size:13px; margin-bottom:12px;}
+.day-modal .close{float:right; cursor:pointer; font-size:20px; color:var(--muted); line-height:1;}
+.add-form{display:flex; gap:6px; margin-top:10px;}
+.add-form input{flex:1; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:13px;}
+.add-form button{padding:8px 12px; border:none; background:var(--crimson); color:#fff; border-radius:8px; font-weight:700; cursor:pointer;}
+.small-btn{border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; font-size:12px; cursor:pointer; font-family:inherit;}
+.row-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">सुनवर्षी नगरपालिका · शिक्षा, युवा तथा खेलकुद शाखा</p>
+    <h1>शैक्षिक क्यालेण्डर २०८३ — अफलाइन एप</h1>
+    <p class="sub">बर्ष २०८२/०८३ (वि.सं.) · अप्रिल २०२६ – अप्रिल २०२७ · सम्पूर्ण डेटा तपाईंको डिभाइसमै सुरक्षित रहन्छ, इन्टरनेट आवश्यक पर्दैन।</p>
+    <div class="badge-row">
+      <div class="badge" id="notifBadge"><span class="dot" id="notifDot" style="background:#e0a9a9"></span> <span id="notifLabel">सूचना सक्षम गर्नुहोस्</span></div>
+      <div class="badge" id="editBadge">✏️ सम्पादन मोड: बन्द</div>
+      <div class="badge" id="exportBadge">⬇ डेटा ब्याकअप</div>
+      <div class="badge" id="importBadge">⬆ डेटा पुनर्स्थापना</div>
+    </div>
+    <p class="header-notice">कृपया महत्त्वपूर्ण मितिहरू मूल पात्रोसँग जाँच गर्नुहोस्। "सम्पादन मोड" खोलेर तपाईं आफैं सच्याउन/थप्न सक्नुहुन्छ; परिवर्तन यही डिभाइसमा सेभ हुन्छ।</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="month-nav" id="monthNav"></div>
+
+  <div class="month-head" id="monthHead"></div>
+  <div class="cal" id="calBox"></div>
+  <p class="hint">🔴 = बिदा &nbsp; 🟢 = गतिविधि &nbsp; 🟡 = परीक्षा &nbsp; — कुनै पनि मितिमा थप विवरण हेर्न/थप्न ट्याप गर्नुहोस्।</p>
+
+  <div class="section holidays">
+    <div class="sec-head">🔴 यस महिनाका बिदाहरू</div>
+    <div class="sec-body" id="holidayList"></div>
+  </div>
+
+  <div class="section activities">
+    <div class="sec-head">🟢 यस महिनाका गतिविधिहरू</div>
+    <div class="sec-body" id="activityList"></div>
+  </div>
+
+  <div class="section exam" id="examSection" style="display:none">
+    <div class="sec-head">🟡 परीक्षा तालिका</div>
+    <div class="sec-body" id="examBody"></div>
+  </div>
+
+  <div class="section syllabus">
+    <div class="sec-head">📘 यस महिनाभित्र अध्यापन गराई सक्नुपर्ने पाठ्यक्रम (वार्षिक शैक्षिक योजना)</div>
+    <div class="sec-body" id="syllabusBody"></div>
+  </div>
+
+  <p class="footer-note">
+    सुनवर्षी नगरपालिका, मोरङ · Website: www.sunawarshimun.gov.np<br>
+    यो एप पूर्ण रूपमा अफलाइन चल्छ — Windows, Android, iOS वा कुनै पनि ब्राउजरमा फाइल खोलेर प्रयोग गर्न सकिन्छ।
+  </p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="day-modal-backdrop" id="modalBackdrop">
+  <div class="day-modal">
+    <span class="close" id="modalClose">✕</span>
+    <h3 id="modalTitle"></h3>
+    <div class="sub" id="modalSub"></div>
+    <div id="modalBody"></div>
+    <div id="modalAddArea"></div>
+  </div>
+</div>
+
+<script>
+/* ======================= DATA ======================= */
+const MONTHS = [
+ {
+  "i": 0,
+  "ne": "बैशाख",
+  "en": "Baishakh",
+  "days": 31,
+  "start": "2026-04-14",
+  "holidays": [
+   {
+    "d": 1,
+    "n": "नयाँ बर्ष २०८३ (नव वर्ष प्रवेशोत्सव)"
+   },
+   {
+    "d": 18,
+    "n": "अन्तर्राष्ट्रिय श्रमिक (मजदुर) दिवस"
+   }
+  ],
+  "activities": [
+   {
+    "d": "१५ देखि",
+    "n": "भर्ना अभियान सुरु"
+   },
+   {
+    "d": "१ देखि",
+    "n": "पाठ्यपुस्तक वितरण अभियान"
+   },
+   {
+    "d": "आवश्यकताअनुसार",
+    "n": "नगर स्तरीय मासिक प्र.अ. बैठक"
+   },
+   {
+    "d": "३०",
+    "n": "छात्रवृत्ति वितरण (अन्तिम मिति)"
+   },
+   {
+    "d": "३१",
+    "n": "छात्रवृत्तिको भरपाई शिक्षा शाखामा पेश गर्ने"
+   },
+   {
+    "d": "महिनाभर",
+    "n": "विद्यालयमा मासिक शिक्षक कर्मचारी बैठक"
+   }
+  ],
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "एकाइ १",
+    "eng": "एकाइ १",
+    "maths": "अध्याय १",
+    "sci": "एकाइ १",
+    "soc": "एकाइ ९ (अध्याय १–६)"
+   },
+   "कक्षा ९": {
+    "nep": "एकाइ १, २",
+    "eng": "एकाइ १, २",
+    "maths": "अध्याय १",
+    "sci": "एकाइ १",
+    "soc": "एकाइ ९ (अध्याय १–५)"
+   },
+   "कक्षा ८": {
+    "nep": "एकाइ १, २",
+    "eng": "एकाइ १, २",
+    "maths": "अध्याय १",
+    "sci": "एकाइ १",
+    "soc": "एकाइ १ (अध्याय १–६)"
+   },
+   "कक्षा ७": {
+    "nep": "एकाइ १, २",
+    "eng": "एकाइ १, २",
+    "maths": "एकाइ १, २",
+    "sci": "एकाइ १",
+    "soc": "एकाइ १ (अध्याय १–६)"
+   },
+   "कक्षा ६": {
+    "nep": "एकाइ १, २",
+    "eng": "एकाइ १, २",
+    "maths": "एकाइ १, २",
+    "sci": "एकाइ १",
+    "soc": "एकाइ १ (अध्याय १–५)"
+   },
+   "कक्षा ५": {
+    "nep": "एकाइ १, २",
+    "eng": "एकाइ १, २",
+    "maths": "अध्याय १.१, १.२",
+    "sci": "एकाइ १.१, १‍.२, १.३",
+    "soc": "एकाइ १.१, १‍.२, १.३"
+   },
+   "कक्षा ४": {
+    "nep": "एकाइ १, २",
+    "eng": "एकाइ १, २",
+    "maths": "अध्याय १.१, १.२",
+    "sci": "एकाइ १.१, १‍.२, १.३",
+    "soc": "एकाइ १.१, १‍.२, १.३"
+   }
+  }
+ },
+ {
+  "i": 1,
+  "ne": "जेठ",
+  "en": "Jestha",
+  "days": 31,
+  "start": "2026-05-15",
+  "holidays": [
+   {
+    "d": 15,
+    "n": "गणतन्त्र दिवस"
+   }
+  ],
+  "activities": [
+   {
+    "d": "आवश्यकताअनुसार",
+    "n": "नगर स्तरीय मासिक प्र.अ. बैठक"
+   },
+   {
+    "d": "महिनाभर",
+    "n": "साधारण जन्मोत्सव / सामाजिक कार्यक्रम"
+   },
+   {
+    "d": "अन्तिम साता",
+    "n": "विद्यालयमा मासिक शिक्षक कर्मचारी बैठक"
+   }
+  ],
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "एकाइ ३",
+    "eng": "एकाइ ३",
+    "maths": "अध्याय २, ६, १०",
+    "sci": "एकाइ ३, ७, ८",
+    "soc": "एकाइ ५ (अध्याय १–७)"
+   },
+   "कक्षा ९": {
+    "nep": "एकाइ ३, ४",
+    "eng": "एकाइ ३, ४",
+    "maths": "अध्याय २, ३, ८",
+    "sci": "एकाइ ३, ७, ८",
+    "soc": "एकाइ ५ (अध्याय १–७)"
+   },
+   "कक्षा ८": {
+    "nep": "एकाइ ३, ४",
+    "eng": "एकाइ ३–४",
+    "maths": "अध्याय ३, १०",
+    "sci": "एकाइ ६, ११",
+    "soc": "एकाइ ७ (अध्याय १–६)"
+   },
+   "कक्षा ७": {
+    "nep": "एकाइ ३, ४",
+    "eng": "एकाइ ३, ४",
+    "maths": "अध्याय ३, १०",
+    "sci": "एकाइ ६, ११",
+    "soc": "एकाइ ७ (अध्याय १–६)"
+   },
+   "कक्षा ६": {
+    "nep": "एकाइ ३, ४",
+    "eng": "एकाइ ३, ४",
+    "maths": "अध्याय ३, १०",
+    "sci": "एकाइ ६, ११",
+    "soc": "एकाइ ६ (अध्याय १–७)"
+   },
+   "कक्षा ५": {
+    "nep": "एकाइ ३, ४",
+    "eng": "एकाइ ३, ४",
+    "maths": "अध्याय ३.१, ३.२",
+    "sci": "एकाइ ३.१, ३.२",
+    "soc": "एकाइ ४.१, ४.२, ४.३"
+   },
+   "कक्षा ४": {
+    "nep": "एकाइ ३, ४",
+    "eng": "एकाइ ३, ४",
+    "maths": "अध्याय २.१, ३.२",
+    "sci": "एकाइ ५.१, ५.२, ५.३",
+    "soc": "एकाइ १.४, ४.१, ४.२, ४.३"
+   }
+  }
+ },
+ {
+  "i": 2,
+  "ne": "असार",
+  "en": "Ashadh",
+  "days": 31,
+  "start": "2026-06-15",
+  "holidays": [
+   {
+    "d": 2,
+    "n": "धिमाल जातिको पर्व"
+   },
+   {
+    "d": 21,
+    "n": "बर्षे बिदा शुरु"
+   }
+  ],
+  "activities": [
+   {
+    "d": "१२ देखि",
+    "n": "प्रथम त्रैमासिक परीक्षा प्रकाशन/तयारी"
+   },
+   {
+    "d": "कक्षा ११ को",
+    "n": "नतिजा प्रकाशन"
+   },
+   {
+    "d": "वर्ष बिदा हुनु अगावै",
+    "n": "विद्यालयमा मासिक शिक्षक कर्मचारी बैठक"
+   }
+  ],
+  "exam": {
+   "title": "प्रथम त्रैमासिक परीक्षा (असार)",
+   "rows": [
+    {
+     "day": "DAY",
+     "p1": "कक्षा १–३",
+     "p2": "कक्षा ४–१०"
+    },
+    {
+     "day": "1",
+     "p1": "ENG",
+     "p2": "ENG"
+    },
+    {
+     "day": "2",
+     "p1": "MATH",
+     "p2": "MATH"
+    },
+    {
+     "day": "3",
+     "p1": "NEPALI",
+     "p2": "NEPALI"
+    },
+    {
+     "day": "4",
+     "p1": "HAMRO SEROFERO",
+     "p2": "SIENCE/ SOC"
+    },
+    {
+     "day": "5",
+     "p1": "HAMRO SUNWARSHI",
+     "p2": "HEA/OPT / LOC/OPT-II"
+    }
+   ]
+  },
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "एकाइ ५",
+    "eng": "एकाइ ५",
+    "maths": "अध्याय ३",
+    "sci": "एकाइ १४",
+    "soc": "एकाइ ५ (अध्याय ८–१०)"
+   },
+   "कक्षा ९": {
+    "nep": "एकाइ ५",
+    "eng": "एकाइ ५",
+    "maths": "अध्याय १३",
+    "sci": "एकाइ १२",
+    "soc": "एकाइ ५ (अध्याय ८–१०)"
+   },
+   "कक्षा ८": {
+    "nep": "एकाइ ५",
+    "eng": "एकाइ ५",
+    "maths": "अध्याय ४, १३",
+    "sci": "एकाइ २",
+    "soc": "एकाइ ७ (अध्याय ७–१०)"
+   },
+   "कक्षा ७": {
+    "nep": "एकाइ ५",
+    "eng": "एकाइ ५",
+    "maths": "अध्याय ४, १३",
+    "sci": "एकाइ २",
+    "soc": "एकाइ ७ (अध्याय ७–१०)"
+   },
+   "कक्षा ६": {
+    "nep": "एकाइ ५",
+    "eng": "एकाइ ५",
+    "maths": "अध्याय ४, १३",
+    "sci": "एकाइ २",
+    "soc": "एकाइ ८ (अध्याय ८–११)"
+   },
+   "कक्षा ५": {
+    "nep": "एकाइ ५",
+    "eng": "एकाइ ५",
+    "maths": "अध्याय २.१",
+    "sci": "एकाइ ४.१, ५.१",
+    "soc": "एकाइ ३.१, ३.२, ३.३"
+   },
+   "कक्षा ४": {
+    "nep": "एकाइ ५",
+    "eng": "एकाइ ५",
+    "maths": "अध्याय २.३",
+    "sci": "एकाइ ३.१, ३.२, १.४",
+    "soc": "एकाइ ५.१, ५.२, ५.३"
+   }
+  }
+ },
+ {
+  "i": 3,
+  "ne": "साउन",
+  "en": "Shrawan",
+  "days": 32,
+  "start": "2026-07-16",
+  "holidays": [
+   {
+    "d": 1,
+    "n": "श्रावण संक्रान्ति / स्थानीय पर्व बिदा"
+   },
+   {
+    "d": 12,
+    "n": "बर्षे बिदा समाप्त"
+   }
+  ],
+  "activities": [
+   {
+    "d": "आवश्यकताअनुसार",
+    "n": "नगर स्तरीय मासिक प्र.अ. बैठक"
+   },
+   {
+    "d": "३९ मितिसम्म",
+    "n": "विद्यालयमा मासिक शिक्षक कर्मचारी बैठक"
+   },
+   {
+    "d": "३१",
+    "n": "IEMIS अपडेट दोश्रो पटक"
+   },
+   {
+    "d": "२९",
+    "n": "बक्तृत्यकला प्रतियोगिता"
+   }
+  ],
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "एकाइ ६, ७",
+    "eng": "एकाइ ६, ७",
+    "maths": "अध्याय ७, ११",
+    "sci": "एकाइ १४, १५",
+    "soc": "एकाइ ७ (अध्याय १–१०)"
+   },
+   "कक्षा ९": {
+    "nep": "एकाइ ६, ७",
+    "eng": "एकाइ ६, ७",
+    "maths": "अध्याय ४, २०",
+    "sci": "एकाइ १५",
+    "soc": "एकाइ ७ (अध्याय १–७)"
+   },
+   "कक्षा ८": {
+    "nep": "एकाइ ६, ७",
+    "eng": "एकाइ ६, ७",
+    "maths": "अध्याय ५, १७",
+    "sci": "एकाइ ८",
+    "soc": "एकाइ ८ (अध्याय १–६)"
+   },
+   "कक्षा ७": {
+    "nep": "एकाइ ६, ७",
+    "eng": "एकाइ ६, ७",
+    "maths": "अध्याय ५, १७",
+    "sci": "एकाइ ८",
+    "soc": "एकाइ ८ (अध्याय १–६)"
+   },
+   "कक्षा ६": {
+    "nep": "एकाइ ६, ७",
+    "eng": "एकाइ ६, ७",
+    "maths": "अध्याय ५, १७",
+    "sci": "एकाइ ८",
+    "soc": "एकाइ ८ (अध्याय १–६)"
+   },
+   "कक्षा ५": {
+    "nep": "एकाइ ६, ७",
+    "eng": "एकाइ ६, ७",
+    "maths": "अध्याय ५.१, ६.१",
+    "sci": "एकाइ २.१, ६.१",
+    "soc": "एकाइ ६.१, ६.२, ६.३"
+   },
+   "कक्षा ४": {
+    "nep": "एकाइ ६, ७",
+    "eng": "एकाइ ६, ७",
+    "maths": "अध्याय ६",
+    "sci": "एकाइ ८.१, ८.२, ८.३",
+    "soc": "एकाइ ७.१, ७.२, ७.३"
+   }
+  }
+ },
+ {
+  "i": 4,
+  "ne": "भदौ",
+  "en": "Bhadra",
+  "days": 31,
+  "start": "2026-08-17",
+  "holidays": [
+   {
+    "d": 12,
+    "n": "जनै पुर्णिमा / रक्षा बन्धन"
+   },
+   {
+    "d": 19,
+    "n": "श्री कृष्ण जन्मष्टमी"
+   },
+   {
+    "d": 28,
+    "n": "दर खाने"
+   },
+   {
+    "d": 29,
+    "n": "हरितालिका(तीज) महिला विदा"
+   }
+  ],
+  "activities": [
+   {
+    "d": "आवश्यकताअनुसार",
+    "n": "नगर स्तरीय मासिक प्र.अ. बैठक"
+   },
+   {
+    "d": "२४",
+    "n": "पहिलो त्रैमासिक माग फारम नगरमा पेश गर्ने"
+   }
+  ],
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "एकाइ ८, ९, १०",
+    "eng": "एकाइ ८, ९, १०",
+    "maths": "अध्याय ४, १५, ८",
+    "sci": "एकाइ ४, ५, ९",
+    "soc": "एकाइ १ (अध्याय १–४)एकाइ ६ (अध्याय १–४)"
+   },
+   "कक्षा ९": {
+    "nep": "एकाइ ८, ९, १०",
+    "eng": "एकाइ ८, ९, १०",
+    "maths": "अध्याय ९, १४",
+    "sci": "एकाइ ४, ५, ९",
+    "soc": "एकाइ १ (अध्याय १–५)एकाइ ६ (अध्याय १–४)"
+   },
+   "कक्षा ८": {
+    "nep": "एकाइ ८, ९, १०",
+    "eng": "एकाइ ८, ९, १०",
+    "maths": "अध्याय ६, ११",
+    "sci": "एकाइ ३",
+    "soc": "एकाइ ९ (अध्याय १–५)"
+   },
+   "कक्षा ७": {
+    "nep": "एकाइ ८, ९, १०",
+    "eng": "एकाइ ८, ९, १०",
+    "maths": "अध्याय ६, ११",
+    "sci": "एकाइ ३",
+    "soc": "एकाइ ९ (अध्याय १–५)"
+   },
+   "कक्षा ६": {
+    "nep": "एकाइ ८, ९, १०",
+    "eng": "एकाइ ८, ९, १०",
+    "maths": "अध्याय ६, ११",
+    "sci": "एकाइ ३",
+    "soc": "एकाइ ९ (अध्याय १–५)"
+   },
+   "कक्षा ५": {
+    "nep": "एकाइ ८, ९, १०",
+    "eng": "एकाइ ८, ९, १०",
+    "maths": "अध्याय २.२",
+    "sci": "एकाइ ७.१, ७.२",
+    "soc": "एकाइ २.१, २.२, २.३"
+   },
+   "कक्षा ४": {
+    "nep": "एकाइ ८, ९, १०",
+    "eng": "एकाइ ८, ९, १०",
+    "maths": "अध्याय ५.१, ५.२",
+    "sci": "एकाइ २.१, २.२, २.३, २.४",
+    "soc": "एकाइ २.१, २.२, २.३"
+   }
+  }
+ },
+ {
+  "i": 5,
+  "ne": "असोज",
+  "en": "Ashwin",
+  "days": 31,
+  "start": "2026-09-17",
+  "holidays": [
+   {
+    "d": 3,
+    "n": "संविधान दिवस"
+   },
+   {
+    "d": 17,
+    "n": "घटस्थापना (दशैं सुरु)"
+   },
+   {
+    "d": 18,
+    "n": "जितिया पर्व मनाउने महिला कर्मचारीलाई बिदा"
+   },
+   {
+    "d": 25,
+    "n": "घटस्थापना"
+   },
+   {
+    "d": 26,
+    "n": "दशैँ बिदा"
+   },
+   {
+    "d": 27,
+    "n": "दशैँ बिदा"
+   },
+   {
+    "d": 28,
+    "n": "दशैँ बिदा"
+   },
+   {
+    "d": 29,
+    "n": "दशैँ बिदा"
+   },
+   {
+    "d": 30,
+    "n": "दशैँ बिदा"
+   },
+   {
+    "d": 25,
+    "n": "दशैं बडा बिदा सुरु हुने तयारी"
+   },
+   {
+    "d": 31,
+    "n": "फुलपाती"
+   }
+  ],
+  "activities": [
+   {
+    "d": "२ मिति",
+    "n": "साप्ताहिक/नगर स्तरीय बैठक"
+   },
+   {
+    "d": "१६",
+    "n": "नृत्य तथा गायन"
+   },
+   {
+    "d": "२३",
+    "n": "खेलकुद प्रतियोगिता"
+   }
+  ],
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "एकाइ १०, ११",
+    "eng": "एकाइ १०, ११",
+    "maths": "अध्याय १३.१, १३.२",
+    "sci": "एकाइ १०",
+    "soc": "एकाइ ६ (अध्याय ५–१२)"
+   },
+   "कक्षा ९": {
+    "nep": "एकाइ १०, ११",
+    "eng": "एकाइ १०, ११",
+    "maths": "अध्याय १०, १९",
+    "sci": "एकाइ १०",
+    "soc": "एकाइ ६ (अध्याय ५–१३)"
+   },
+   "कक्षा ८": {
+    "nep": "एकाइ १०, ११",
+    "eng": "एकाइ १०, ११",
+    "maths": "अध्याय ७, १८",
+    "sci": "एकाइ ९",
+    "soc": "एकाइ २ (अध्याय १–९)"
+   },
+   "कक्षा ७": {
+    "nep": "एकाइ १०, ११",
+    "eng": "एकाइ १०, ११",
+    "maths": "अध्याय ७, १८",
+    "sci": "एकाइ ९",
+    "soc": "एकाइ २ (अध्याय १–९)"
+   },
+   "कक्षा ६": {
+    "nep": "एकाइ १०, ११",
+    "eng": "एकाइ १०, ११",
+    "maths": "अध्याय ७, १८",
+    "sci": "एकाइ ९",
+    "soc": "एकाइ ५ (अध्याय १–७)"
+   },
+   "कक्षा ५": {
+    "nep": "एकाइ १०, ११",
+    "eng": "एकाइ १०, ११",
+    "maths": "अध्याय २.३, ३.३",
+    "sci": "एकाइ ८.१, ८.२",
+    "soc": "एकाइ ७.१, ७.२, ७.३"
+   },
+   "कक्षा ४": {
+    "nep": "एकाइ १०, ११",
+    "eng": "एकाइ १०, ११",
+    "maths": "अध्याय ३.२, ३.३",
+    "sci": "एकाइ ४.१, ४.२, ४.३",
+    "soc": "एकाइ ६.१, ६.२, ६.३"
+   }
+  }
+ },
+ {
+  "i": 6,
+  "ne": "कार्तिक",
+  "en": "Kartik",
+  "days": 30,
+  "start": "2026-10-18",
+  "holidays": [
+   {
+    "d": 1,
+    "n": "महाअष्टमी"
+   },
+   {
+    "d": 2,
+    "n": "अष्टमी"
+   },
+   {
+    "d": 3,
+    "n": "महानवामी"
+   },
+   {
+    "d": 4,
+    "n": "विजय दशामी"
+   },
+   {
+    "d": 5,
+    "n": "एकादशी"
+   },
+   {
+    "d": 6,
+    "n": "द्वादशी"
+   },
+   {
+    "d": 7,
+    "n": "त्रयोदशी"
+   },
+   {
+    "d": 8,
+    "n": "चतुर्दशी"
+   },
+   {
+    "d": 9,
+    "n": "पुर्णिमा"
+   },
+   {
+    "d": 10,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 11,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 12,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 13,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 15,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 16,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 17,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 18,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 19,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 20,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 21,
+    "n": "काग तिहार"
+   },
+   {
+    "d": 22,
+    "n": "लक्ष्मी पुजा"
+   },
+   {
+    "d": 23,
+    "n": "गाई पुजा"
+   },
+   {
+    "d": 24,
+    "n": "गोबर्धन पुजा"
+   },
+   {
+    "d": 25,
+    "n": "भाई टिका"
+   },
+   {
+    "d": 26,
+    "n": "तिहार बिदा"
+   },
+   {
+    "d": 27,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 29,
+    "n": "छठ पुजा"
+   },
+   {
+    "d": 30,
+    "n": "छठ पर्व समापन (प्रदेश बिदा)"
+   }
+  ],
+  "activities": [],
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ९": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ८": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ७": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ६": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ५": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ४": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   }
+  }
+ },
+ {
+  "i": 7,
+  "ne": "मंसिर",
+  "en": "Mangsir",
+  "days": 29,
+  "start": "2026-11-17",
+  "holidays": [],
+  "activities": [
+   {
+    "d": "आवश्यकताअनुसार",
+    "n": "नगर स्तरीय मासिक प्र.अ. बैठक"
+   },
+   {
+    "d": "२९",
+    "n": "विद्यालयमा मासिक शिक्षक कर्मचारी बैठक"
+   },
+   {
+    "d": "२५",
+    "n": "दोश्रो त्रैमासिक परिक्षा शुरु"
+   }
+  ],
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "एकाइ १२, १३",
+    "eng": "एकाइ १२, १३",
+    "maths": "अध्याय ५",
+    "sci": "एकाइ १६, १३",
+    "soc": "एकाइ १० (अध्याय १–६), एकाइ ४ (अध्याय १–७)"
+   },
+   "कक्षा ९": {
+    "nep": "एकाइ १२, १३",
+    "eng": "एकाइ १२, १३",
+    "maths": "अध्याय ५, १४, १७",
+    "sci": "एकाइ १६, १३",
+    "soc": "एकाइ १० (अध्याय १–६),एकाइ ४ (अध्याय १–४)"
+   },
+   "कक्षा ८": {
+    "nep": "एकाइ १२, १३",
+    "eng": "एकाइ १२, १३",
+    "maths": "अध्याय ८, १२",
+    "sci": "एकाइ ५",
+    "soc": "एकाइ ३ (अध्याय १–७)"
+   },
+   "कक्षा ७": {
+    "nep": "एकाइ १२, १३",
+    "eng": "एकाइ १२, १३",
+    "maths": "अध्याय ८, १२",
+    "sci": "एकाइ ५",
+    "soc": "एकाइ ३ (अध्याय १–७)"
+   },
+   "कक्षा ६": {
+    "nep": "एकाइ १२, १३",
+    "eng": "एकाइ १२, १३",
+    "maths": "अध्याय ८, १२",
+    "sci": "एकाइ ५",
+    "soc": "एकाइ ३ (अध्याय १–७)"
+   },
+   "कक्षा ५": {
+    "nep": "एकाइ १२, १३",
+    "eng": "एकाइ १२, १३",
+    "maths": "अध्याय ५.२, ६.२",
+    "sci": "एकाइ २.२, २.३, २.४",
+    "soc": "एकाइ ५.१, ५.२, ५.३"
+   },
+   "कक्षा ४": {
+    "nep": "एकाइ १२, १३",
+    "eng": "एकाइ १२, १३",
+    "maths": "अध्याय २.२, २.४",
+    "sci": "एकाइ ६.१, ६.२, ६.३",
+    "soc": "एकाइ ३.१, ३.२, ३.३"
+   }
+  }
+ },
+ {
+  "i": 8,
+  "ne": "पुष",
+  "en": "Poush",
+  "days": 30,
+  "start": "2026-12-16",
+  "holidays": [
+   {
+    "d": 9,
+    "n": "धान्य पुर्णिमा"
+   },
+   {
+    "d": 10,
+    "n": "क्रिस्मस डे"
+   },
+   {
+    "d": 15,
+    "n": "तमु ल्होसार"
+   },
+   {
+    "d": 27,
+    "n": "पृथ्वी जयन्ती"
+   }
+  ],
+  "activities": [
+   {
+    "d": "३",
+    "n": "दोश्रो त्रैमासिक परिक्षा समाप्त"
+   },
+   {
+    "d": "२४",
+    "n": "विद्यालय मासिक शिक्षक कर्मचारी बैठक"
+   }
+  ],
+  "exam": {
+   "title": "दोश्रो त्रैमासिक परीक्षा (पुष)",
+   "rows": [
+    {
+     "day": "दिन",
+     "p1": "१ देखि ३ सम्म",
+     "p2": "४ देखि १० सम्म"
+    },
+    {
+     "day": "१",
+     "p1": "अंग्रेजी (८/२५)",
+     "p2": "अंग्रेजी  (९/२)"
+    },
+    {
+     "day": "२",
+     "p1": "गणित (८/२७)",
+     "p2": "गणित (८/२७)"
+    },
+    {
+     "day": "३",
+     "p1": "नेपाली (८/२८)",
+     "p2": "नेपाली (८/२८)"
+    },
+    {
+     "day": "४",
+     "p1": "हाम्रो सेरोफेरो (८/२९)",
+     "p2": "बिज्ञान (८/२९) / सामाजिक (९/१)"
+    },
+    {
+     "day": "५",
+     "p1": "हाम्रो सुनवर्षी  (९/२)",
+     "p2": "स्वास्थ्य / ‌एच्छिक १ (९/२)"
+    },
+    {
+     "day": "६",
+     "p1": "",
+     "p2": "स्थानिय / एच्छिक २ (९/३)"
+    }
+   ]
+  },
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "एकाइ १४, १५",
+    "eng": "एकाइ १४, १५",
+    "maths": "अध्याय ९, १३.३, १३.४",
+    "sci": "एकाइ ६, ११",
+    "soc": "एकाइ २ (अध्याय १–४)"
+   },
+   "कक्षा ९": {
+    "nep": "एकाइ १४, १५",
+    "eng": "एकाइ १४, १५",
+    "maths": "अध्याय ११, १५",
+    "sci": "एकाइ ६, ११",
+    "soc": "एकाइ २ (अध्याय १–५)"
+   },
+   "कक्षा ८": {
+    "nep": "एकाइ १४, १५",
+    "eng": "एकाइ १४, १५",
+    "maths": "अध्याय ९, १४",
+    "sci": "एकाइ ४",
+    "soc": "एकाइ ४ (अध्याय १–६)"
+   },
+   "कक्षा ७": {
+    "nep": "एकाइ १४, १५",
+    "eng": "एकाइ १४, १५",
+    "maths": "अध्याय ९, १४",
+    "sci": "एकाइ ४",
+    "soc": "एकाइ ४ (अध्याय १–६)"
+   },
+   "कक्षा ६": {
+    "nep": "एकाइ १४, १५",
+    "eng": "एकाइ १४, १५",
+    "maths": "अध्याय ९, १४",
+    "sci": "एकाइ ४",
+    "soc": "एकाइ ४ (अध्याय १–५)"
+   },
+   "कक्षा ५": {
+    "nep": "एकाइ १४, १५",
+    "eng": "एकाइ १४, १५",
+    "maths": "अध्याय २.४",
+    "sci": "एकाइ ४.२, ४.३",
+    "soc": "एकाइ १.४, २.४, २.५"
+   },
+   "कक्षा ४": {
+    "nep": "एकाइ १४, १५",
+    "eng": "एकाइ १४, १५",
+    "maths": "अध्याय २.५",
+    "sci": "एकाइ ८.४, ८.५, २.४",
+    "soc": "एकाइ २.४, २.५, ३.४"
+   }
+  }
+ },
+ {
+  "i": 9,
+  "ne": "माघ",
+  "en": "Magh",
+  "days": 29,
+  "start": "2027-01-15",
+  "holidays": [
+   {
+    "d": 1,
+    "n": "माघे संक्रान्ति"
+   },
+   {
+    "d": 16,
+    "n": "शहिद दिवस"
+   },
+   {
+    "d": 24,
+    "n": "सोनाम ल्होसार"
+   },
+   {
+    "d": 28,
+    "n": "सरस्वती पुजा"
+   }
+  ],
+  "activities": [
+   {
+    "d": "९ मितिसम्म",
+    "n": "नगर स्तरीय मासिक प्र.अ. बैठक"
+   },
+   {
+    "d": "१५",
+    "n": "दोश्रो त्रैमासिक नतिजा प्रकासन"
+   },
+   {
+    "d": "२७",
+    "n": "मासिक शिक्षक कर्मचारी बैठक"
+   },
+   {
+    "d": "२२",
+    "n": "खेलकुद प्रतियोगिता"
+   }
+  ],
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "एकाइ १६, १७",
+    "eng": "एकाइ १६, १७",
+    "maths": "अध्याय १२",
+    "sci": "एकाइ १७, १८",
+    "soc": "एकाइ ३ (अध्याय १–८)"
+   },
+   "कक्षा ९": {
+    "nep": "एकाइ १६, १७",
+    "eng": "एकाइ १६, १७",
+    "maths": "अध्याय ६, ७, १८.१, १८.२, १८.३",
+    "sci": "एकाइ १२, १७",
+    "soc": "एकाइ ३ (अध्याय १–१०)"
+   },
+   "कक्षा ८": {
+    "nep": "एकाइ १६, १७",
+    "eng": "एकाइ १६, १७",
+    "maths": "अध्याय १५, १६, १९",
+    "sci": "एकाइ ७",
+    "soc": "एकाइ ५ (अध्याय १–७)"
+   },
+   "कक्षा ७": {
+    "nep": "एकाइ १६, १७",
+    "eng": "एकाइ १६, १७",
+    "maths": "अध्याय १५, १६, १९",
+    "sci": "एकाइ ७",
+    "soc": "एकाइ ५ (अध्याय १–७)"
+   },
+   "कक्षा ६": {
+    "nep": "एकाइ १६, १७",
+    "eng": "एकाइ १६, १७",
+    "maths": "अध्याय १५, १६",
+    "sci": "एकाइ ७",
+    "soc": "एकाइ ६ (अध्याय १–६)"
+   },
+   "कक्षा ५": {
+    "nep": "एकाइ १६, १७",
+    "eng": "एकाइ १६, १७",
+    "maths": "अध्याय २.५, ३.४",
+    "sci": "एकाइ ५.२, ६.२, ७.३",
+    "soc": "एकाइ ३.४, ३.५, ६.४"
+   },
+   "कक्षा ४": {
+    "nep": "एकाइ १६, १७",
+    "eng": "एकाइ १६, १७",
+    "maths": "अध्याय ३.४, ३.५",
+    "sci": "एकाइ ७.१, ७.२, ७.३",
+    "soc": "एकाइ ३.५, ५.४, ६.४- ६.५"
+   }
+  }
+ },
+ {
+  "i": 10,
+  "ne": "फागुन",
+  "en": "Falgun",
+  "days": 30,
+  "start": "2027-02-13",
+  "holidays": [
+   {
+    "d": 7,
+    "n": "प्रजातन्त्र दिवस"
+   },
+   {
+    "d": 8,
+    "n": "महाशिवरात्रि"
+   },
+   {
+    "d": 22,
+    "n": "शिवरात्री"
+   },
+   {
+    "d": 23,
+    "n": "बर्षे बिदा"
+   },
+   {
+    "d": 24,
+    "n": "नारी दिवश"
+   },
+   {
+    "d": 25,
+    "n": "ग्याल्पो ल्होसार"
+   }
+  ],
+  "activities": [
+   {
+    "d": "१८ मिति",
+    "n": "नगर स्तरीय मासिक प्र.अ. बैठक"
+   },
+   {
+    "d": "१४",
+    "n": "कक्षा: ८ को IEMIS update गरि Application print गरि शिक्षा शाखामा बुझाउने"
+   },
+   {
+    "d": "२१",
+    "n": "तेश्रो त्रैमासिक माग फारम नगरमा पेश गर्ने"
+   },
+   {
+    "d": "२८",
+    "n": "मासिक शिक्षक कर्मचारी बैठक"
+   },
+   {
+    "d": "२८",
+    "n": "कक्षा: ८ को आन्तरिक मार्क अनलाइन प्रबिष्ट गर्न २८ गते सम्म"
+   },
+   {
+    "d": "१४",
+    "n": "साँस्कृतिक कार्यक्रम"
+   },
+   {
+    "d": "१४",
+    "n": "SEE ल्याकत परिक्षा शुरु"
+   }
+  ],
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "एकाइ १७ Revision",
+    "eng": "एकाइ १८ Revision",
+    "maths": "अध्याय १४",
+    "sci": "एकाइ १९",
+    "soc": "एकाइ ८ (अध्याय १–९)"
+   },
+   "कक्षा ९": {
+    "nep": "एकाइ १७ Revision",
+    "eng": "एकाइ १८ Revision",
+    "maths": "अध्याय १२, १६, १८.४",
+    "sci": "एकाइ १८, १९",
+    "soc": "एकाइ ८ (अध्याय १–६)"
+   },
+   "कक्षा ८": {
+    "nep": "एकाइ १८ Revision",
+    "eng": "एकाइ १८, १९",
+    "maths": "अध्याय २०, २१",
+    "sci": "एकाइ १०",
+    "soc": "एकाइ ६ (अध्याय १–५)"
+   },
+   "कक्षा ७": {
+    "nep": "एकाइ १८ Revision",
+    "eng": "एकाइ १८, १९",
+    "maths": "अध्याय २०, २१",
+    "sci": "एकाइ १०",
+    "soc": "एकाइ ६ (अध्याय १–५)"
+   },
+   "कक्षा ६": {
+    "nep": "एकाइ १५, १६",
+    "eng": "एकाइ १८ Revision",
+    "maths": "अध्याय १९, २०",
+    "sci": "एकाइ १०",
+    "soc": "एकाइ ३ (अध्याय १–८)"
+   },
+   "कक्षा ५": {
+    "nep": "एकाइ १५ Revision",
+    "eng": "Revision",
+    "maths": "अध्याय ३.५",
+    "sci": "एकाइ ८.३, ८.४, २.५",
+    "soc": "एकाइ ६.५, ७.४, ७.५"
+   },
+   "कक्षा ४": {
+    "nep": "एकाइ १५ Revision",
+    "eng": "Revision",
+    "maths": "अध्याय ३.६",
+    "sci": "एकाइ २.६, ४.४, ४.५",
+    "soc": "एकाइ ७.४, ७.५, ७.६"
+   }
+  }
+ },
+ {
+  "i": 11,
+  "ne": "चैत",
+  "en": "Chaitra",
+  "days": 30,
+  "start": "2027-03-15",
+  "holidays": [
+   {
+    "d": 7,
+    "n": "पहाड होली"
+   },
+   {
+    "d": 8,
+    "n": "तराइ होली"
+   }
+  ],
+  "activities": [],
+  "syllabus": {
+   "कक्षा १०": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ९": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ८": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ७": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ६": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ५": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   },
+   "कक्षा ४": {
+    "nep": "-",
+    "eng": "-",
+    "maths": "-",
+    "sci": "-",
+    "soc": "-"
+   }
+  }
+ }
+];
+const SUBJ_LABELS = {nep:"नेपाली", eng:"अंग्रेजी", maths:"गणित", sci:"विज्ञान", soc:"सामाजिक"};
+const GRADES = ["कक्षा १०","कक्षा ९","कक्षा ८","कक्षा ७","कक्षा ६","कक्षा ५","कक्षा ४"];
+const NE_DIGITS = ["०","१","२","३","४","५","६","७","८","९"];
+function toNe(num){return String(num).split("").map(c=> /[0-9]/.test(c)?NE_DIGITS[c]:c).join("");}
+const WD = ["आइतबार","सोमबार","मङ्गलबार","बुधबार","बिहीबार","शुक्रबार","शनिबार"];
+const WD_SHORT = ["आइत","सोम","मङ्गल","बुध","बिही","शुक्र","शनि"];
+
+/* ======================= LOCAL STORAGE LAYER ======================= */
+const STORE_KEY = "sunawarshi_calendar_2083_v2";
+let store = null;
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    store = raw ? JSON.parse(raw) : {};
+  }catch(e){ store = {}; }
+}
+function saveStore(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){/* ignore */}
+}
+function getMonthData(mi){
+  // merge default + user overrides (user additions stored under store.extra[mi])
+  const base = MONTHS[mi];
+  const extra = (store.extra && store.extra[mi]) || {holidays:[],activities:[]};
+  const removed = (store.removed && store.removed[mi]) || {holidays:[],activities:[]};
+  const baseHolidays = base.holidays.map((h,idx)=>({...h, key:'b'+idx}));
+  const baseActivities = base.activities.map((a,idx)=>({...a, key:'b'+idx}));
+  const holidays = baseHolidays.filter(h=>!removed.holidays.includes(h.key)).concat((extra.holidays||[]).filter(h=>!removed.holidays.includes(h.key)));
+  const activities = baseActivities.filter(a=>!removed.activities.includes(a.key)).concat((extra.activities||[]).filter(a=>!removed.activities.includes(a.key)));
+  const syl = JSON.parse(JSON.stringify(base.syllabus));
+  const sylOverride = (store.syllabus && store.syllabus[mi]) || {};
+  for(const g in sylOverride){ Object.assign(syl[g], sylOverride[g]); }
+  const exam = (store.examOverride && store.examOverride[mi]) || base.exam;
+  return {...base, holidays, activities, syllabus:syl, exam};
+}
+function ensureExamOverride(mi){
+  store.examOverride = store.examOverride || {};
+  if(!store.examOverride[mi]){
+    const base = MONTHS[mi].exam;
+    store.examOverride[mi] = base
+      ? JSON.parse(JSON.stringify(base))
+      : {title:"परीक्षा तालिका", rows:[{day:"DAY",p1:"समूह १",p2:"समूह २"}]};
+  }
+  return store.examOverride[mi];
+}
+function setExamTitle(mi, title){
+  const ov = ensureExamOverride(mi);
+  ov.title = title;
+  saveStore();
+}
+function setExamCell(mi, rowIndex, field, value){
+  const ov = ensureExamOverride(mi);
+  ov.rows[rowIndex] = ov.rows[rowIndex] || {day:"",p1:"",p2:""};
+  ov.rows[rowIndex][field] = value;
+  saveStore();
+}
+function addExamRow(mi){
+  const ov = ensureExamOverride(mi);
+  ov.rows.push({day:"",p1:"",p2:""});
+  saveStore();
+}
+function removeExamRow(mi, rowIndex){
+  const ov = ensureExamOverride(mi);
+  ov.rows.splice(rowIndex,1);
+  saveStore();
+}
+function clearExamOverride(mi){
+  if(store.examOverride) delete store.examOverride[mi];
+  saveStore();
+}
+function addExtra(mi, kind, item){
+  store.extra = store.extra || {};
+  store.extra[mi] = store.extra[mi] || {holidays:[],activities:[]};
+  item.key = 'x'+Date.now()+Math.random().toString(36).slice(2,7);
+  store.extra[mi][kind].push(item);
+  saveStore();
+}
+function removeItem(mi, kind, key){
+  store.removed = store.removed || {};
+  store.removed[mi] = store.removed[mi] || {holidays:[],activities:[]};
+  if(!store.removed[mi][kind].includes(key)) store.removed[mi][kind].push(key);
+  saveStore();
+}
+function setSyllabusOverride(mi, grade, subj, value){
+  store.syllabus = store.syllabus || {};
+  store.syllabus[mi] = store.syllabus[mi] || {};
+  store.syllabus[mi][grade] = store.syllabus[mi][grade] || {};
+  store.syllabus[mi][grade][subj] = value;
+  saveStore();
+}
+
+/* ======================= DATE HELPERS ======================= */
+function addDays(dateStr, n){
+  const d = new Date(dateStr+"T00:00:00");
+  d.setDate(d.getDate()+n);
+  return d;
+}
+function fmtEn(d){
+  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+function findBSToday(){
+  const now = new Date();
+  const todayStr = now.toISOString().slice(0,10);
+  for(let i=0;i<MONTHS.length;i++){
+    const m = MONTHS[i];
+    const start = new Date(m.start+"T00:00:00");
+    const end = new Date(start); end.setDate(end.getDate()+m.days-1);
+    const t = new Date(todayStr+"T00:00:00");
+    if(t>=start && t<=end){
+      const dayNum = Math.floor((t-start)/86400000)+1;
+      return {mi:i, day:dayNum, ad:t};
+    }
+  }
+  return null;
+}
+
+/* ======================= STATE ======================= */
+let currentMonth = 0;
+
+/* ======================= RENDER ======================= */
+function render(){
+  renderMonthNav();
+  renderMonth(currentMonth);
+}
+
+function renderMonthNav(){
+  const nav = document.getElementById('monthNav');
+  nav.innerHTML = MONTHS.map(m=>
+    `<button data-mi="${m.i}" class="${m.i===currentMonth?'active':''}">${m.ne}<small>${m.en}</small></button>`
+  ).join('');
+  nav.querySelectorAll('button').forEach(b=>{
+    b.onclick = ()=>{ currentMonth = parseInt(b.dataset.mi); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  });
+}
+
+function renderMonth(mi){
+  const md = getMonthData(mi);
+  const start = new Date(md.start+"T00:00:00");
+  const startWd = start.getDay();
+  document.getElementById('monthHead').innerHTML = `<h2>${md.ne} २०८३</h2><span class="en">${fmtEn(start)} – ${fmtEn(addDays(md.start, md.days-1))}</span>`;
+
+  // calendar grid
+  let cells = '';
+  WD_SHORT.forEach((w,idx)=> cells += `<div class="wd ${idx===6?'sat':''}">${w}</div>`);
+  for(let i=0;i<startWd;i++) cells += `<div class="cell empty"></div>`;
+  const bt = findBSToday();
+  for(let d=1; d<=md.days; d++){
+    const dow = (startWd + d - 1) % 7;
+    const isSat = dow===6;
+    const isHoliday = isSat || md.holidays.some(h=>h.d===d);
+    const isToday = bt && bt.mi===mi && bt.day===d;
+    const hasAct = md.activities.some(a=> matchesDay(a.d, d));
+    const hasExam = md.exam ? true : false; // shown as month-level badge only
+    const adDate = addDays(md.start, d-1);
+    let marks = '';
+    if(isHoliday) marks += `<span class="m-holiday"></span>`;
+    if(hasAct) marks += `<span class="m-activity"></span>`;
+    cells += `<div class="cell ${isSat?'sat':''} ${isHoliday?'holiday':''} ${isToday?'today':''}" data-day="${d}">
+      <span class="en">${adDate.getDate()}</span>
+      <div class="n">${toNe(d)}</div>
+      <div class="marks">${marks}</div>
+    </div>`;
+  }
+  document.getElementById('calBox').innerHTML = `<div class="cal-grid">${cells}</div>`;
+  document.querySelectorAll('.cell:not(.empty)').forEach(c=>{
+    c.onclick = ()=> openDayModal(mi, parseInt(c.dataset.day));
+  });
+
+  // holiday list
+  const hlist = document.getElementById('holidayList');
+  hlist.innerHTML = md.holidays.length ? md.holidays.slice().sort((a,b)=>a.d-b.d).map(h=>
+    `<div class="item-row"><div class="d">${toNe(h.d)}</div><div class="t">${h.n}</div>${editMode?`<span class="del-btn" data-kind="holidays" data-key="${h.key}">✕ हटाउनुहोस्</span>`:''}</div>`
+  ).join('') : `<div class="empty-note">यस महिना शनिबार बाहेक अन्य विशेष बिदा उल्लेख छैन।</div>`;
+
+  // activity list
+  const alist = document.getElementById('activityList');
+  alist.innerHTML = md.activities.length ? md.activities.map(a=>
+    `<div class="item-row act"><div class="d">${a.d}</div><div class="t">${a.n}</div>${editMode?`<span class="del-btn" data-kind="activities" data-key="${a.key}">✕ हटाउनुहोस्</span>`:''}</div>`
+  ).join('') : `<div class="empty-note">यस महिना विशेष गतिविधि उल्लेख छैन।</div>`;
+  if(editMode){
+    document.querySelectorAll('#holidayList .del-btn, #activityList .del-btn').forEach(btn=>{
+      btn.onclick = ()=>{
+        if(!confirm('साँच्चै हटाउने हो?')) return;
+        removeItem(mi, btn.dataset.kind, btn.dataset.key);
+        showToast('हटाइयो ✔');
+        renderMonth(mi);
+      };
+    });
+  }
+
+  // exam
+  const examSec = document.getElementById('examSection');
+  if(md.exam){
+    examSec.style.display = '';
+    const rows = md.exam.rows.map((r,ri)=>`<tr>
+        <td contenteditable="${editMode}" data-field="day" data-ri="${ri}">${r.day||''}</td>
+        <td contenteditable="${editMode}" data-field="p1" data-ri="${ri}">${r.p1||''}</td>
+        <td contenteditable="${editMode}" data-field="p2" data-ri="${ri}">${r.p2||''}</td>
+        ${editMode?`<td class="row-del"><span class="del-btn" data-ri="${ri}">✕</span></td>`:''}
+      </tr>`).join('');
+    document.getElementById('examBody').innerHTML = `
+      ${editMode
+        ? `<div contenteditable="true" class="exam-title-edit" id="examTitleEl">${md.exam.title}</div>`
+        : `<b>${md.exam.title}</b>`}
+      <table class="exam" style="margin-top:8px"><thead><tr><th>दिन/मिति</th><th>समूह १</th><th>समूह २</th>${editMode?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table>
+      ${editMode?`<div class="exam-actions">
+        <button class="small-btn" id="addExamRowBtn">+ पङ्क्ति थप्नुहोस्</button>
+        <button class="small-btn" id="clearExamBtn">↺ मूल तालिकामा फर्कनुहोस्</button>
+      </div>`:''}
+    `;
+    if(editMode){
+      document.getElementById('examTitleEl').addEventListener('blur', (e)=>{
+        setExamTitle(mi, e.target.textContent.trim());
+        showToast('परीक्षा तालिकाको शीर्षक सेभ भयो ✔');
+      });
+      document.querySelectorAll('table.exam td[contenteditable]').forEach(td=>{
+        td.addEventListener('blur', ()=>{
+          setExamCell(mi, parseInt(td.dataset.ri), td.dataset.field, td.textContent.trim());
+          showToast('परीक्षा तालिका अपडेट भयो र सेभ भयो ✔');
+        });
+      });
+      document.querySelectorAll('table.exam .del-btn').forEach(btn=>{
+        btn.onclick = ()=>{
+          if(!confirm('साँच्चै यो पङ्क्ति हटाउने हो?')) return;
+          removeExamRow(mi, parseInt(btn.dataset.ri));
+          showToast('पङ्क्ति हटाइयो ✔');
+          renderMonth(mi);
+        };
+      });
+      document.getElementById('addExamRowBtn').onclick = ()=>{
+        addExamRow(mi);
+        renderMonth(mi);
+      };
+      document.getElementById('clearExamBtn').onclick = ()=>{
+        if(!confirm('यो महिनाका सबै परीक्षा-तालिका परिवर्तनहरू हटाएर मूल तालिकामा फर्कने हो?')) return;
+        clearExamOverride(mi);
+        showToast('मूल तालिकामा फर्कियो ✔');
+        renderMonth(mi);
+      };
+    }
+  } else if(editMode){
+    examSec.style.display = '';
+    document.getElementById('examBody').innerHTML = `
+      <div class="empty-note">यस महिनाको लागि परीक्षा तालिका छैन।</div>
+      <div class="exam-actions"><button class="small-btn" id="createExamBtn">+ परीक्षा तालिका थप्नुहोस्</button></div>
+    `;
+    document.getElementById('createExamBtn').onclick = ()=>{
+      ensureExamOverride(mi);
+      saveStore();
+      renderMonth(mi);
+    };
+  } else {
+    examSec.style.display = 'none';
+  }
+
+  // syllabus
+  const rows = GRADES.map(g=>{
+    const s = md.syllabus[g] || {};
+    return `<tr><td class="grade">${g}</td>
+      ${['nep','eng','maths','sci','soc'].map(k=>
+        `<td contenteditable="${editMode}" data-grade="${g}" data-subj="${k}">${s[k]||'—'}</td>`
+      ).join('')}
+    </tr>`;
+  }).join('');
+  document.getElementById('syllabusBody').innerHTML = `
+    <table class="syl"><thead><tr><th>कक्षा</th><th>नेपाली</th><th>अंग्रेजी</th><th>गणित</th><th>विज्ञान</th><th>सामाजिक</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    ${editMode?'<p class="hint">सम्पादन मोड सक्रिय छ — जुनसुकै कक्ष ट्याप/क्लिक गरेर सिधै सच्याउनुहोस्, त्यसपछि बाहिर क्लिक गर्दा सेभ हुन्छ।</p>':''}
+  `;
+  if(editMode){
+    document.querySelectorAll('table.syl td[contenteditable]').forEach(td=>{
+      td.addEventListener('blur', ()=>{
+        setSyllabusOverride(mi, td.dataset.grade, td.dataset.subj, td.textContent.trim());
+        showToast('पाठ्यक्रम अपडेट भयो र सेभ भयो ✔');
+      });
+    });
+  }
+}
+
+function matchesDay(label, d){
+  // crude check: does the label text contain this Nepali/Arabic day number as a distinct token
+  const ne = toNe(d);
+  return label.includes(ne+" ") || label.startsWith(ne) || label.includes(" "+ne) || label.includes(String(d));
+}
+
+
+/* ======================= DAY MODAL ======================= */
+function openDayModal(mi, day){
+  const md = getMonthData(mi);
+  const start = new Date(md.start+"T00:00:00");
+  const startWd = start.getDay();
+  const dow = (startWd + day - 1) % 7;
+  const adDate = addDays(md.start, day-1);
+  const h = md.holidays.filter(x=>x.d===day);
+  const acts = md.activities.filter(a=> matchesDay(a.d, day));
+
+  document.getElementById('modalTitle').textContent = `${md.ne} ${toNe(day)}, २०८३ — ${WD[dow]}`;
+  document.getElementById('modalSub').textContent = fmtEn(adDate) + (dow===6 ? " · साप्ताहिक बिदा (शनिबार)" : "");
+  let body = '';
+  if(h.length){
+    body += h.map(x=>`<div class="item-row"><div class="d">🔴</div><div class="t">${x.n}</div>${editMode?`<span class="del-btn" data-kind="holidays" data-key="${x.key}">✕ हटाउनुहोस्</span>`:''}</div>`).join('');
+  }
+  if(acts.length){
+    body += acts.map(x=>`<div class="item-row act"><div class="d">🟢</div><div class="t">${x.n}</div>${editMode?`<span class="del-btn" data-kind="activities" data-key="${x.key}">✕ हटाउनुहोस्</span>`:''}</div>`).join('');
+  }
+  if(!h.length && !acts.length && dow!==6){
+    body += `<div class="empty-note">यस दिनको लागि कुनै विशेष बिदा वा गतिविधि दर्ता छैन।</div>`;
+  }
+  document.getElementById('modalBody').innerHTML = body;
+  if(editMode){
+    document.querySelectorAll('#modalBody .del-btn').forEach(btn=>{
+      btn.onclick = ()=>{
+        if(!confirm('साँच्चै हटाउने हो?')) return;
+        removeItem(mi, btn.dataset.kind, btn.dataset.key);
+        showToast('हटाइयो ✔');
+        document.getElementById('modalBackdrop').classList.remove('show');
+        renderMonth(mi);
+      };
+    });
+  }
+  document.getElementById('modalAddArea').innerHTML = editMode ? `
+    <div class="row-actions">
+      <button class="small-btn" id="addHolidayBtn">+ यस दिनमा बिदा थप्नुहोस्</button>
+      <button class="small-btn" id="addActBtn">+ यस दिनमा गतिविधि थप्नुहोस्</button>
+    </div>
+    <div class="add-form" id="addForm" style="display:none">
+      <input id="addInput" type="text" placeholder="विवरण लेख्नुहोस्...">
+      <button id="addSave">थप्नुहोस्</button>
+    </div>
+  ` : '';
+  if(editMode){
+    let pendingKind = null;
+    const showForm = (kind)=>{ pendingKind=kind; document.getElementById('addForm').style.display='flex'; document.getElementById('addInput').focus(); };
+    document.getElementById('addHolidayBtn').onclick = ()=>showForm('holidays');
+    document.getElementById('addActBtn').onclick = ()=>showForm('activities');
+    document.getElementById('addSave').onclick = ()=>{
+      const val = document.getElementById('addInput').value.trim();
+      if(!val) return;
+      if(pendingKind==='holidays') addExtra(mi,'holidays',{d:day,n:val});
+      else addExtra(mi,'activities',{d:toNe(day),n:val});
+      showToast('थपियो ✔');
+      document.getElementById('modalBackdrop').classList.remove('show');
+      render();
+    };
+  }
+  document.getElementById('modalBackdrop').classList.add('show');
+}
+document.getElementById('modalClose').onclick = ()=> document.getElementById('modalBackdrop').classList.remove('show');
+document.getElementById('modalBackdrop').onclick = (e)=>{ if(e.target.id==='modalBackdrop') e.currentTarget.classList.remove('show'); };
+
+/* ======================= EDIT MODE ======================= */
+let editMode = false;
+document.getElementById('editBadge').onclick = ()=>{
+  editMode = !editMode;
+  document.getElementById('editBadge').textContent = editMode ? "✏️ सम्पादन मोड: चालु" : "✏️ सम्पादन मोड: बन्द";
+  document.getElementById('editBadge').classList.toggle('on', editMode);
+  renderMonth(currentMonth);
+};
+
+/* ======================= EXPORT / IMPORT ======================= */
+document.getElementById('exportBadge').onclick = ()=>{
+  const blob = new Blob([JSON.stringify(store,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'sunawarshi-calendar-backup.json';
+  a.click();
+  showToast('ब्याकअप डाउनलोड भयो');
+};
+document.getElementById('importBadge').onclick = ()=>{
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'application/json';
+  inp.onchange = ()=>{
+    const file = inp.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        store = JSON.parse(reader.result);
+        saveStore();
+        render();
+        showToast('डेटा पुनर्स्थापना भयो ✔');
+      }catch(e){ showToast('फाइल पढ्न सकिएन'); }
+    };
+    reader.readAsText(file);
+  };
+  inp.click();
+};
+
+/* ======================= NOTIFICATIONS ======================= */
+function updateNotifBadge(){
+  const dot = document.getElementById('notifDot');
+  const label = document.getElementById('notifLabel');
+  if(!('Notification' in window)){
+    label.textContent = 'यस ब्राउजरमा सूचना उपलब्ध छैन (इन-एप अलर्ट प्रयोग हुनेछ)';
+    dot.style.background = '#e0a9a9';
+    return;
+  }
+  if(Notification.permission === 'granted'){
+    label.textContent = 'दैनिक सूचना सक्षम छ ✔';
+    dot.style.background = '#8ee6ac';
+  } else {
+    label.textContent = 'सूचना सक्षम गर्नुहोस्';
+    dot.style.background = '#e0a9a9';
+  }
+}
+document.getElementById('notifBadge').onclick = async ()=>{
+  if(!('Notification' in window)){
+    showToast('यस ब्राउजरले Notification समर्थन गर्दैन — एप खोलिएको बेला इन-एप जानकारी भने देखिनेछ।');
+    return;
+  }
+  const perm = await Notification.requestPermission();
+  updateNotifBadge();
+  if(perm==='granted'){ showToast('सूचना सक्षम गरियो। एप खोलिएका बेला दैनिक जानकारी देखिनेछ।'); checkTodayAndNotify(true); }
+};
+function checkTodayAndNotify(force){
+  const bt = findBSToday();
+  if(!bt) return;
+  const todayKey = new Date().toISOString().slice(0,10);
+  if(!force && store.lastNotified===todayKey) return;
+  const md = getMonthData(bt.mi);
+  const h = md.holidays.find(x=>x.d===bt.day);
+  let msg = null;
+  if(h) msg = `आज बिदा छ: ${h.n}`;
+  else {
+    const dow = new Date(md.start+"T00:00:00");
+    const startWd = dow.getDay();
+    if((startWd+bt.day-1)%7===6) msg = "आज शनिबार, साप्ताहिक बिदा।";
+  }
+  if(!msg){
+    const acts = md.activities.filter(a=>matchesDay(a.d,bt.day));
+    if(acts.length) msg = `आजका गतिविधि: ${acts.map(a=>a.n).join(', ')}`;
+  }
+  if(msg){
+    if('Notification' in window && Notification.permission==='granted'){
+      try{ new Notification('सुनवर्षी शैक्षिक क्यालेण्डर', {body:msg}); }catch(e){ showToast(msg); }
+    } else {
+      showToast(msg);
+    }
+  }
+  store.lastNotified = todayKey;
+  saveStore();
+}
+
+/* ======================= TOAST ======================= */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 3200);
+}
+
+/* ======================= INIT ======================= */
+loadStore();
+const bt0 = findBSToday();
+if(bt0) currentMonth = bt0.mi;
+render();
+updateNotifBadge();
+setTimeout(()=>checkTodayAndNotify(false), 1200);
+setInterval(()=>checkTodayAndNotify(false), 1000*60*60*6); // re-check every 6h while app stays open
+
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
